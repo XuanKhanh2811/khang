@@ -1,0 +1,96 @@
+{% extends 'accounts/base_auth.html' %}
+{% block title %}Đăng ký tài khoản - EDUGroup UED{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4 mb-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card auth-card shadow-sm">
+            <div class="card-body p-4">
+                <div class="text-center mb-3">
+                    <h4 class="fw-bold text-primary mb-1">Đăng ký tài khoản</h4>
+                </div>
+                <ul class="nav nav-pills nav-fill mb-4 bg-light p-1 rounded" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link {% if active_tab != 'giang_vien' %}active{% endif %} fw-semibold"
+                                data-bs-toggle="pill" data-bs-target="#tab-sv" type="button">Sinh viên</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link {% if active_tab == 'giang_vien' %}active{% endif %} fw-semibold"
+                                data-bs-toggle="pill" data-bs-target="#tab-gv" type="button">Giảng viên</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade {% if active_tab != 'giang_vien' %}show active{% endif %}" id="tab-sv">
+                        <form method="POST" action="{% url 'accounts:register' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="vai_tro" value="sinh_vien">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">Mã sinh viên *</label>
+                                <input type="text" name="ma_dinh_danh" class="form-control"
+                                       inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10"
+                                       autocomplete="off" placeholder="########## (10 chữ số)"
+                                       title="Mã sinh viên phải gồm đúng 10 chữ số (##########)"
+                                       oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);"
+                                       required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">Họ và tên *</label>
+                                <input type="text" name="ho_ten" class="form-control" maxlength="150" autocomplete="name" placeholder="Họ và tên" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">Email *</label>
+                                <input type="email" name="email" class="form-control" maxlength="254" autocomplete="email"
+                                       placeholder="Email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">Mật khẩu *</label>
+                                <input type="password" name="mat_khau" class="form-control" minlength="12" maxlength="256" autocomplete="new-password" placeholder="Ít nhất 12 ký tự" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold small">Xác nhận mật khẩu *</label>
+                                <input type="password" name="xac_nhan_mat_khau" class="form-control" minlength="12" maxlength="256" autocomplete="new-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 fw-semibold py-2">Đăng ký</button>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane fade {% if active_tab == 'giang_vien' %}show active{% endif %}" id="tab-gv">
+                        <form method="POST" action="{% url 'accounts:register' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="vai_tro" value="giang_vien">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">Mã giảng viên *</label>
+                                <input type="text" name="ma_dinh_danh" class="form-control" maxlength="30" autocomplete="off" placeholder="Nhập mã giảng viên" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">Họ và tên *</label>
+                                <input type="text" name="ho_ten" class="form-control" maxlength="150" autocomplete="name" placeholder="Họ và tên" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">Email *</label>
+                                <input type="email" name="email" class="form-control" maxlength="254" autocomplete="email" placeholder="Email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">Mật khẩu *</label>
+                                <input type="password" name="mat_khau" class="form-control" minlength="12" maxlength="256" autocomplete="new-password" placeholder="Ít nhất 12 ký tự" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold small">Xác nhận mật khẩu *</label>
+                                <input type="password" name="xac_nhan_mat_khau" class="form-control" minlength="12" maxlength="256" autocomplete="new-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 fw-semibold py-2">Đăng ký</button>
+                        </form>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+                <div class="text-center small">
+                    <span class="text-muted">Đã có tài khoản?</span>
+                    <a href="{% url 'accounts:login' %}" class="text-decoration-none fw-semibold ms-1">Đăng nhập</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
